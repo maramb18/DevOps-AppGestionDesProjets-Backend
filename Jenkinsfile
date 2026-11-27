@@ -7,15 +7,13 @@ pipeline {
     }
 
     stages {
-        stage('Checkout GitHub') {
-            steps {
-                git branch: 'main', url: 'https://github.com/maramb18/DevOps-AppGestionDesProjets-Backend.git'
-            }
-        }
-
         stage('Build Maven') {
             steps {
-                sh './mvnw clean package -DskipTests'
+                sh '''
+                    sed -i 's/\r$//' mvnw
+                    chmod +x mvnw
+                    ./mvnw clean package -DskipTests
+                '''
             }
         }
 
